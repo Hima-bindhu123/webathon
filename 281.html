@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amogha 2K25 — Web-a-thon</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary-blue: #1A56DB;
+      --secondary-orange: #EA5838;
+      --accent-gold: #FFD700;
+      --dark-bg: #0F172A;
+      --white: #FFFFFF;
+      --container-width: 1100px;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", sans-serif;
+      background: var(--dark-bg);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Header */
+    header{
+      position:fixed;
+      top:0; left:0; right:0;
+      height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 28px;
+      background: rgba(15,23,42,0.95);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      z-index:1200;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .brand img{
+      height:56px;
+      width:auto;
+      border-radius:8px;
+      object-fit:contain;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+    }
+    .brand .title{
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+    .title h1{
+      font-family:'Montserrat',sans-serif;
+      font-weight:700;
+      font-size:20px;
+      margin:0;
+      color:var(--accent-gold);
+      letter-spacing:0.6px;
+    }
+    .title .sub{
+      font-size:12px;
+      color:#dbe7ff;
+      font-weight:500;
+      margin-top:4px;
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--white);
+      font-weight:500;
+      font-size:14px;
+      padding:8px 12px;
+      border-radius:8px;
+      transition: all .22s ease;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    nav a:hover{
+      color:var(--secondary-orange);
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.02);
+    }
+    /* small moon icon next to nav */
+    .moon {
+      height:22px;
+      width:22px;
+      display:inline-block;
+      object-fit:contain;
+      filter: none;
+    }
+
+    /* Hero container */
+    .hero-wrap{
+      padding-top:96px; /* space for fixed header */
+      min-height:calc(100vh - 96px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background-image: url('/mnt/data/4af15bc7-f1ab-4835-ab8c-3a549a60e97a.jpeg');
+      background-position:center;
+      background-size:cover;
+      transition: transform 0.7s ease;
+    }
+    .hero-wrap:hover{ transform: scale(1.02); }
+
+    .hero {
+      width: min(var(--container-width), 95%);
+      display:flex;
+      gap:32px;
+      align-items:center;
+      justify-content:space-between;
+      padding:28px;
+      background: linear-gradient(180deg, rgba(15,23,42,0.7), rgba(15,23,42,0.55));
+      border-radius:18px;
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 8px 40px rgba(2,6,23,0.7);
+    }
+
+    /* Left column */
+    .left {
+      flex:1;
+      min-width: 360px;
+    }
+    .left .eyebrow{
+      display:inline-block;
+      background: rgba(255,255,255,0.04);
+      padding:6px 10px;
+      border-radius:999px;
+      color:#dbe7ff;
+      font-weight:500;
+      font-size:13px;
+      margin-bottom:16px;
+    }
+    .left h2{
+      margin:0 0 12px 0;
+      font-family:'Montserrat',sans-serif;
+      font-size:36px;
+      color:var(--accent-gold);
+      letter-spacing: -0.6px;
+    }
+    .left p.lead{
+      margin:0 0 18px 0;
+      color: #dbe7ff;
+      font-size:15px;
+      max-width:60ch;
+    }
+    .left .actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      transition: all .22s ease;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      border: none;
+      color:var(--white);
+    }
+    .btn.primary{
+      background: linear-gradient(90deg,var(--primary-blue), #2b73ff);
+    }
+    .btn.primary:hover{
+      background: linear-gradient(90deg,var(--secondary-orange), #ff7a58);
+      transform: translateY(-4px);
+    }
+    .btn.ghost{
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.06);
+      color:#e6f0ff;
+    }
+    .btn.ghost:hover{
+      background: rgba(255,255,255,0.025);
+      transform: translateY(-3px);
+      color:var(--accent-gold);
+    }
+
+    /* Right column (countdown box) */
+    .right {
+      width: 420px;
+      height: 280px;
+      background: rgba(8,12,25,0.55);
+      border-radius:16px;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      border: 2px solid var(--accent-gold);
+      transition: box-shadow .25s ease, transform .25s ease;
+    }
+    .right:hover{
+      box-shadow: 0 0 28px 4px rgba(255,215,0,0.12), 0 8px 36px rgba(0,0,0,0.6);
+      transform: translateY(-6px);
+    }
+    .countdown {
+      font-family:'Montserrat',sans-serif;
+      font-weight:700;
+      font-size:34px;
+      letter-spacing:1px;
+      color:var(--white);
+      padding:6px 12px;
+      transition: text-shadow .22s ease;
+    }
+    .countdown:hover{
+      text-shadow: 0 0 18px rgba(255,215,0,0.35);
+    }
+    .count-label{
+      font-size:14px;
+      margin-top:8px;
+      color:var(--accent-gold);
+      font-weight:600;
+    }
+
+    /* logos row under countdown */
+    .logos-row{
+      margin-top:16px;
+      width:100%;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .logos-row img{
+      height:46px;
+      width:auto;
+      object-fit:contain;
+      padding:6px;
+      background: rgba(255,255,255,0.02);
+      border-radius:8px;
+    }
+
+    /* Sections for nav scroll targets */
+    section{
+      padding:56px 18px;
+      max-width:var(--container-width);
+      margin: 0 auto 36px;
+    }
+    #about .card, #resources .card, #prizes .card{
+      background: rgba(255,255,255,0.02);
+      border-radius:12px;
+      padding:18px;
+      color:#dbe7ff;
+    }
+
+    /* Modal for schedule */
+    .modal {
+      position: fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,0.65);
+      z-index:1500;
+    }
+    .modal.active{ display:flex; }
+    .modal-panel{
+      width: min(760px, 94%);
+      max-height: 86vh;
+      overflow:auto;
+      background: linear-gradient(180deg, rgba(15,23,42,1), rgba(10,14,24,0.96));
+      border-radius:14px;
+      padding:22px;
+      border: 2px solid var(--primary-blue);
+      box-shadow: 0 20px 50px rgba(2,6,23,0.9);
+      color: #fff;
+    }
+    .modal-panel h3{ margin-top:10px; color:var(--accent-gold); font-family:'Montserrat'; }
+    .close {
+      position:absolute;
+      top:18px;
+      right:20px;
+      background:var(--secondary-orange);
+      color:#fff;
+      border-radius:999px;
+      width:36px;
+      height:36px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow:0 6px 18px rgba(0,0,0,0.5);
+    }
+
+    /* Footer tiny */
+    footer{
+      padding:18px;
+      color:#cbd7ff;
+      text-align:center;
+      opacity:0.85;
+      font-size:13px;
+      border-top:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{ flex-direction:column-reverse; gap:20px; padding:18px; align-items:stretch }
+      .right{ width:100%; height:auto; padding:20px }
+      .left{ min-width:unset; text-align:center }
+      nav{ display:none } /* keep nav minimal on small screens */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand" role="banner">
+      <!-- main event logo: uploaded image (placed beside title) -->
+      <img src="/mnt/data/3da71d4a-6a4f-43bc-b760-dbb40a5c67ea.jpeg" alt="Amogha Logo" />
+      <div class="title">
+        <h1>Amogha 2K25</h1>
+        <div class="sub">CSE (AI&ML) | CSE BS</div>
+      </div>
+    </div>
+
+    <nav role="navigation" aria-label="Main navigation">
+      <a href="#home"><img class="moon" src="/mnt/data/d87e9fc8-6332-4bd9-b369-82dfe2446721.png" alt="moon icon" /> Home</a>
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#resources">Resources</a>
+      <a href="#prizes">Prizes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <div class="hero-wrap" id="home" role="main">
+      <div class="hero" >
+
+        <!-- LEFT -->
+        <div class="left">
+          <div class="eyebrow">Web-a-thon • 2025</div>
+          <h2>Welcome to Amogha 2K25</h2>
+          <p class="lead">Compete in bite-sized web challenges — fix buggy pages, recreate layouts, and show your front-end skills. Prizes, recognition and a chance to level up your portfolio.</p>
+
+          <div class="actions">
+            <button class="btn primary" id="openScheduleBtn">View Schedule</button>
+            <a class="btn ghost" href="#resources">Resources</a>
+            <a class="btn ghost" href="#prizes">Prizes</a>
+          </div>
+
+        </div>
+
+        <!-- RIGHT (countdown & logos) -->
+        <aside class="right" aria-labelledby="countdown">
+          <div style="font-size:12px;color:#dbe7ff;font-weight:600">Event Date</div>
+          <div style="margin-top:6px;font-size:13px;color:var(--primary-blue);font-weight:600">20 Sept 2025 • 03:00 PM</div>
+
+          <div id="countdown" class="countdown" aria-live="polite" style="margin-top:12px">--d --h --m --s</div>
+          <div class="count-label">Event Starts In</div>
+
+          <div class="logos-row" aria-hidden="false" style="margin-top:18px;">
+            <!-- other uploaded logos included here -->
+            <img src="/mnt/data/4af15bc7-f1ab-4835-ab8c-3a549a60e97a.jpeg" alt="Logo 1" />
+            <img src="/mnt/data/54b247f5-7382-4115-af2b-faf1d6b8331c.jpeg" alt="Logo 2" />
+            <img src="/mnt/data/83f8e169-559f-48a7-9169-a290b50246e5.jpeg" alt="Logo 3" />
+            <img src="/mnt/data/d87e9fc8-6332-4bd9-b369-82dfe2446721.png" alt="Icon" />
+            <!-- you can add more logos by using additional <img> tags -->
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <h3 id="about-title" style="color:var(--accent-gold); font-family:Montserrat, sans-serif;">About</h3>
+      <div class="card">
+        <p><strong>Amogha 2K25 — Web-a-thon</strong> is an on-site competition focused on front-end development skills. Participants will complete two levels: a bug-fix challenge and a page recreation challenge. Bring your laptop and charger. VS Code recommended for Level 2.</p>
+      </div>
+    </section>
+
+    <!-- SCHEDULE (anchor) -->
+    <section id="schedule" aria-labelledby="schedule-title">
+      <h3 id="schedule-title" style="color:var(--accent-gold); font-family:Montserrat, sans-serif;">Schedule</h3>
+      <div class="card">
+        <p>Event Time: <strong>11:00 AM – 1:30 PM</strong>. Reporting Time: <strong>Before 10:30 AM</strong> (College ID mandatory). Click <button class="btn primary" id="openScheduleBtn2" style="padding:6px 12px; font-size:13px">View Full Schedule</button> to open the detailed guide.</p>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" aria-labelledby="resources-title">
+      <h3 id="resources-title" style="color:var(--accent-gold); font-family:Montserrat, sans-serif;">Resources</h3>
+      <div class="card">
+        <p>Bring your laptop and charger. For Level 2, Wi-Fi will be available. Recommended: VS Code, modern browser (Chrome/Edge/Firefox).</p>
+      </div>
+    </section>
+
+    <!-- PRIZES -->
+    <section id="prizes" aria-labelledby="prizes-title">
+      <h3 id="prizes-title" style="color:var(--accent-gold); font-family:Montserrat, sans-serif;">Prizes</h3>
+      <div class="card">
+        <p>Top performers will receive certificates, trophies and other exciting prizes. Judging is based on accuracy, layout fidelity, responsiveness and functionality.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h3 id="contact-title" style="color:var(--accent-gold); font-family:Montserrat, sans-serif;">Contact</h3>
+      <div class="card">
+        <p>For queries, reach out to the CSE (AI&ML) coordinators at your college or contact the event leads (details to be updated here).</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>© Amogha 2K25 • Organized by CSE (AI&ML) | CSE BS • RGMCET</div>
+  </footer>
+
+  <!-- Schedule Modal -->
+  <div id="scheduleModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel" role="document">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;font-family:Montserrat;">Web-a-thon 2025 – Participant Guide</h2>
+        <div class="close" id="closeModal" title="Close">×</div>
+      </div>
+
+      <h3>📍 Venue & Timings</h3>
+      <p><strong>Venue:</strong> RGMCET – CSE AI&ML – BS Lab, UG Block (Ground Floor)<br>
+      <strong>Event Time:</strong> 11:00 AM – 1:30 PM<br>
+      <strong>Reporting Time:</strong> Before 10:30 AM (College ID mandatory)</p>
+
+      <h3>⚡ Level 1 – HTML & CSS Bug Fix Challenge</h3>
+      <p><strong>Time Limit:</strong> 15–25 mins<br>
+      <strong>Task:</strong> Fix given buggy HTML & CSS to create a clean webpage<br>
+      <strong>Rules:</strong> No Wi-Fi, No AI tools, No external resources</p>
+
+      <h3>⚡ Level 2 – Page Recreation Challenge</h3>
+      <p><strong>Time Limit:</strong> 30–45 mins<br>
+      <strong>Task:</strong> Recreate given webpage with provided assets (logos, images, colors, etc.)<br>
+      <strong>Setup:</strong> Bring your laptop + charger (Wi-Fi provided, VS Code required)<br>
+      <strong>Evaluation:</strong> Based on accuracy, layout, responsiveness, and functionality</p>
+
+      <h3>📜 Rules (Common)</h3>
+      <ul>
+        <li>Report by 10:30 AM with College ID.</li>
+        <li>Code must be written only during the event.</li>
+        <li>No pre-written code, AI tools, or code sharing.</li>
+        <li>Maintain discipline; judges’ decision is final.</li>
+      </ul>
+
+      <div style="text-align:right;margin-top:10px;">
+        <button class="btn primary" id="modalCloseBtn" style="padding:10px 16px">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scrolling for nav links
+    document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Modal open/close logic
+    const modal = document.getElementById('scheduleModal');
+    const openBtns = [document.getElementById('openScheduleBtn'), document.getElementById('openScheduleBtn2')];
+    const closeModalEls = [document.getElementById('closeModal'), document.getElementById('modalCloseBtn')];
+
+    openBtns.forEach(btn => {
+      if(btn) btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden','false');
+      });
+    });
+    closeModalEls.forEach(c => {
+      if(c) c.addEventListener('click', ()=> {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden','true');
+      });
+    });
+    window.addEventListener('click', (e) => {
+      if(e.target === modal){
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden','true');
+      }
+    });
+
+    // Countdown timer
+    const countdownEl = document.getElementById('countdown');
+    // Target: 20 September 2025 – 15:00 local time
+    const target = new Date('September 20, 2025 15:00:00').getTime();
+
+    function updateCountdown(){
+      const now = Date.now();
+      let dist = target - now;
+      if(dist <= 0){
+        countdownEl.textContent = "The Event Has Started!";
+        return;
+      }
+      const days = Math.floor(dist / (1000*60*60*24));
+      dist -= days * (1000*60*60*24);
+      const hours = Math.floor(dist / (1000*60*60));
+      dist -= hours * (1000*60*60);
+      const minutes = Math.floor(dist / (1000*60));
+      dist -= minutes * (1000*60);
+      const seconds = Math.floor(dist / 1000);
+
+      countdownEl.textContent = `${days}d ${String(hours).padStart(2,'0')}h ${String(minutes).padStart(2,'0')}m ${String(seconds).padStart(2,'0')}s`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Improve accessibility: close modal with Esc
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && modal.classList.contains('active')){
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden','true');
+      }
+    });
+
+  </script>
+</body>
+</html>
